@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álvaro Vázquez Jiménez · Ingeniería y Sistemas de Datos</title>
+<meta name="description" content="Web personal de Álvaro Vázquez Jiménez, estudiante de Ingeniería y Sistemas de Datos en la UPM: CV, proyecto Urban Mobility ETL, vídeo CV y blog.">
+<style>
+:root{--bg:#F4EFE6;--bg2:#E9E3D6;--ink:#1F1D1A;--green:#1F4D3A;--mid:#5F5A50;--rule:#CFC8BA;--tint:#8FB5A0;--rej:#A9A293;
+--serif:Georgia,"Times New Roman",serif;--sans:"Gill Sans MT","Gill Sans",Calibri,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);display:grid;grid-template-columns:290px 1fr}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h2{font-size:34px;margin-bottom:22px}
+h3{font-size:21px;margin:26px 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+
+/* Columna lateral */
+.rail{position:sticky;top:0;height:100vh;padding:40px 30px;display:flex;flex-direction:column;gap:22px;background:var(--bg2);border-right:1px solid var(--rule)}
+.face{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--green);display:grid;place-items:center;background:var(--green);color:var(--bg);font:700 36px var(--serif)}
+.rail .name{font:700 24px/1.2 var(--serif);margin:0}
+.rail .role{color:var(--mid);font-size:15px;margin:4px 0 0}
+.rail nav{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.rail nav a{color:var(--ink);text-decoration:none;padding:5px 0;border-bottom:1px solid transparent;width:max-content}
+.rail nav a:hover{border-bottom-color:var(--green)}
+.rail .social{margin-top:auto;display:flex;flex-direction:column;gap:4px;font-size:15px}
+
+/* Contenido */
+main{padding:64px 7vw 40px 6vw;max-width:980px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+section:first-child{border-top:0;padding-top:0}
+h1{font-size:clamp(34px,5vw,54px);max-width:17ch;margin-bottom:22px}
+.lead{font-size:20px;color:var(--mid)}
+
+/* Widget de limpieza */
+.clean{margin-top:30px;border:1px solid var(--rule);background:#FBF8F2;padding:18px 20px;max-width:560px}
+.clean table{width:100%;border-collapse:collapse;font:15px/1.4 ui-monospace,Consolas,monospace}
+.clean th{font:600 14px var(--sans);text-align:left;color:var(--mid);padding:0 0 8px}
+.clean td{padding:7px 0;border-top:1px solid var(--rule)}
+.clean td:last-child{text-align:right;transition:color .25s}
+.clean.ok td:last-child{color:var(--green);font-weight:700}
+.btn{display:inline-block;font:600 16px var(--sans);background:var(--green);color:var(--bg);border:0;padding:10px 18px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#163a2b}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green)}
+.clean .btn{margin-top:14px}
+
+/* Infografía */
+.info{display:grid;gap:34px;margin-top:30px}
+.panel h3{margin-top:0}
+.panel small{display:block;color:var(--mid);font-size:14px;margin-top:8px}
+.stack{display:flex;height:34px;margin:12px 0 10px;background:var(--bg2)}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.bars{display:grid;grid-template-columns:175px 1fr 64px;gap:8px 12px;align-items:center;font-size:15px;margin-top:10px}
+.bars b{font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:22px;background:var(--bg2)}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.l{background:var(--tint)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cefr{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 6px;max-width:420px}
+.cefr span{height:34px;display:grid;place-items:center;font:600 14px var(--sans);background:var(--bg2);color:var(--mid)}
+.cefr span.on{background:var(--green);color:var(--bg)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0 0}
+dt{color:var(--mid)}dd{margin:0}
+
+/* Vídeo */
+.video{aspect-ratio:16/9;background:var(--bg2);border:1px solid var(--rule);display:grid;place-items:center;text-align:center;color:var(--mid);max-width:760px}
+.video iframe,.video video{width:100%;height:100%;border:0}
+
+/* Blog */
+details{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0;max-width:720px}
+summary{cursor:pointer;font:700 24px/1.25 var(--serif);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" (leer)";font:400 15px var(--sans);color:var(--green)}
+details[open] summary::after{content:" (cerrar)"}
+.meta{color:var(--mid);font-size:15px;margin:6px 0 0}
+.post{margin-top:18px;font-family:var(--serif);font-size:18px;line-height:1.7}
+.post h3{font-size:20px}
+
+footer{padding:30px 0 10px;color:var(--mid);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+@media (max-width:860px){
+ body{grid-template-columns:1fr}
+ .rail{position:static;height:auto;padding:24px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 18px;border-right:0;border-bottom:1px solid var(--rule)}
+ .face{width:72px;height:72px;font-size:26px}
+ .rail nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px;width:100%;margin:0}
+ .rail .social{display:none}
+ main{padding:36px 22px}
+ .two{grid-template-columns:1fr}
+ .bars{grid-template-columns:100px 1fr 56px}
+ dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <img class="face" src="foto.jpg" alt="Foto de Álvaro Vázquez Jiménez" onerror="this.outerHTML='<span class=&quot;face&quot;>AV</span>'">
+  <div>
+    <p class="name">Álvaro Vázquez Jiménez</p>
+    <p class="role">Ingeniería y Sistemas de Datos, UPM</p>
+  </div>
+  <nav aria-label="Secciones">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#cv">Currículum</a>
+    <a href="#proyecto">Proyecto</a>
+    <a href="#video">Vídeo CV</a>
+    <a href="#blog">Blog</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="social">
+    <a data-link="linkedin" href="#" rel="noopener">LinkedIn</a>
+    <a data-link="github" href="#" rel="noopener">GitHub</a>
+  </div>
+</aside>
+
+<main>
+<section id="inicio">
+  <h1>Convierto datos desordenados en datos en los que se puede confiar.</h1>
+  <p class="lead">Soy estudiante de Ingeniería y Sistemas de Datos y busco mi primera oportunidad como ingeniero de datos junior en consultoría. Esto es lo que ocurre con unos datos sucios cuando pasan por mi pipeline:</p>
+  <div class="clean" id="clean">
+    <table>
+      <thead><tr><th>Campo</th><th>Dato recibido</th><th style="text-align:right">Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Fecha</td><td>01/03/2026 08:00</td><td data-raw="sin limpiar" data-ok="2026-03-01 08:00">sin limpiar</td></tr>
+        <tr><td>PM10</td><td>"23,4"</td><td data-raw="sin limpiar" data-ok="23.4">sin limpiar</td></tr>
+        <tr><td>NO2</td><td>"N/A"</td><td data-raw="sin limpiar" data-ok="NULL">sin limpiar</td></tr>
+        <tr><td>PM10</td><td>-999</td><td data-raw="sin limpiar" data-ok="NULL (fuera de rango)">sin limpiar</td></tr>
+      </tbody>
+    </table>
+    <button class="btn" id="cleanBtn" type="button" aria-pressed="false">Limpiar datos</button>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <h2>Sobre mí</h2>
+  <p>Estudio Ingeniería y Sistemas de Datos en la UPM. Las asignaturas de bases de datos y tecnologías web son las que más me han llamado la atención, por su enfoque práctico: ver cómo se organiza la información y cómo se construye algo que funciona y se puede usar.</p>
+  <p>Para poner a prueba lo que aprendo, desarrollo proyectos por mi cuenta. El último es Urban Mobility ETL, un pipeline completo con MongoDB, Python, pandas y PostgreSQL.</p>
+  <p>Fuera de la universidad juego al fútbol federado en Madrid desde los 10 años; el último ascenso fue a Preferente Juvenil. No es un nivel profesional, pero me ha dejado constancia, costumbre de trabajar en equipo y calma para buscar soluciones cuando las cosas se tuercen.</p>
+</section>
+
+<section id="cv">
+  <h2>Currículum</h2>
+  <p>Mi CV completo, en PDF, y debajo la parte técnica en datos reales de mi proyecto.</p>
+  <p><a class="btn" data-link="cv" href="#" download>Descargar CV (PDF)</a></p>
+
+  <div class="info">
+    <div class="panel">
+      <h3>De 2.848 registros crudos a 2.653 filas válidas</h3>
+      <div class="stack" role="img" aria-label="Barra apilada: 2.653 filas limpias, 158 duplicados eliminados y 37 filas rechazadas, sobre 2.848 registros crudos">
+        <i style="width:93.15%;background:var(--green)"></i><i style="width:5.55%;background:var(--tint)"></i><i style="width:1.3%;background:var(--rej)"></i>
+      </div>
+      <div class="legend">
+        <span style="--c:var(--green)">2.653 filas limpias</span>
+        <span style="--c:var(--tint)">158 duplicados eliminados</span>
+        <span style="--c:var(--rej)">37 rechazadas (fecha inválida o sin estación)</span>
+      </div>
+      <small>Además, 163 valores imposibles (negativos o fuera de rango) se anularon conservando el resto de la fila. Datos sintéticos.</small>
+    </div>
+
+    <div class="panel">
+      <h3>Hora punta frente al resto del día</h3>
+      <div class="bars" role="img" aria-label="Tráfico medio: 1385 en hora punta y 685 el resto del día. NO2 medio: 48,93 en hora punta y 34,02 el resto del día">
+        <span>Tráfico medio, hora punta</span><div class="bar"><i style="width:100%"></i></div><b>1385</b>
+        <span>Tráfico medio, resto</span><div class="bar"><i class="l" style="width:49.5%"></i></div><b>685</b>
+        <span>NO2 medio, hora punta</span><div class="bar"><i style="width:100%"></i></div><b>48,93</b>
+        <span>NO2 medio, resto</span><div class="bar"><i class="l" style="width:69.5%"></i></div><b>34,02</b>
+      </div>
+      <small>Cada pareja de barras parte de cero y se compara con la mayor de la pareja. Resultado de una consulta SQL sobre 2.653 lecturas sintéticas, generadas con esa relación incluida.</small>
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h3>Inglés</h3>
+        <div class="cefr" role="img" aria-label="Escala del Marco Común Europeo: nivel B2 alcanzado">
+          <span class="on">A1</span><span class="on">A2</span><span class="on">B1</span><span class="on">B2</span><span>C1</span><span>C2</span>
+        </div>
+        <small>Nivel B2 certificado con TOEIC. Español: nativo.</small>
+      </div>
+      <div class="panel">
+        <h3>Herramientas, por fase</h3>
+        <dl>
+          <dt>Ingesta</dt><dd>MongoDB</dd>
+          <dt>Limpieza</dt><dd>Python, pandas</dd>
+          <dt>Carga y análisis</dt><dd>PostgreSQL, SQL</dd>
+          <dt>Calidad y entorno</dt><dd>pytest, Docker, Git</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Formación</h3>
+      <p>Grado en Ingeniería y Sistemas de Datos, Universidad Politécnica de Madrid (ETSIT). En curso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto">
+  <h2>Urban Mobility ETL</h2>
+  <p>Proyecto personal con datos sintéticos de calidad del aire y tráfico urbano, con fallos intencionados: duplicados, nulos, fechas en varios formatos y valores fuera de rango.</p>
+  <p>Los datos llegan en JSON a MongoDB, que guarda lo recibido sin tocarlo. Después se limpian y validan con Python y pandas, y se cargan en PostgreSQL con un UPSERT, de modo que ejecutar la carga dos veces no duplica filas. Las consultas analíticas usan CTE, CASE y funciones de ventana. El entorno corre con Docker Compose, y la limpieza tiene pruebas con pytest.</p>
+  <p><a class="btn" data-link="repo" href="#" rel="noopener">Ver el código en GitHub</a></p>
+</section>
+
+<section id="video">
+  <h2>Vídeo CV</h2>
+  <div class="video" id="videoBox"><p style="margin:0">Aquí aparecerá mi vídeo CV.</p></div>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <details>
+    <summary>Qué aprendí limpiando datos que venían mal hechos</summary>
+    <p class="meta">Diciembre de 2026 · Ingeniería de datos</p>
+    <div class="post">
+      <p>Cuando empecé Urban Mobility ETL pensaba que lo difícil sería la parte técnica: conectar MongoDB, PostgreSQL y Python. No lo fue. Lo difícil fue decidir qué hacer con cada dato roto.</p>
+      <p>El proyecto genera lecturas sintéticas de aire y tráfico con fallos a propósito: fechas en tres formatos, nulos escritos como «N/A», decimales con coma, valores imposibles como -999 y registros repetidos. De 2.848 registros crudos, 2.653 llegaron limpios a PostgreSQL. Estas son las cuatro decisiones que más me enseñaron.</p>
+      <h3>Guardar lo recibido antes de tocarlo</h3>
+      <p>Cargué el JSON tal cual en MongoDB. Si mi limpieza tenía un error, podía volver al original y repetirla. Sin esa copia, un fallo mío habría destruido el dato.</p>
+      <h3>Anular un valor no es lo mismo que borrar una fila</h3>
+      <p>Un PM10 de -999 es un error, pero la temperatura y el tráfico de esa fila pueden ser correctos. Por eso anulo solo el valor imposible. Rechazo la fila entera únicamente si no tiene estación, no tiene fecha válida o no tiene ninguna medida, y la guardo aparte con su motivo: 37 filas en mi ejecución.</p>
+      <h3>Los duplicados solo se ven después de normalizar</h3>
+      <p>Dos lecturas idénticas con distinto formato de fecha no parecen iguales. Hay que convertir fechas e identificadores a un formato común antes de comparar. Así detecté 158 duplicados.</p>
+      <h3>Una carga repetible</h3>
+      <p>Con <code>INSERT ... ON CONFLICT DO UPDATE</code>, una fila nueva se inserta y una existente se actualiza, sin duplicar. Esa propiedad es la que más quería poder explicar y demostrar.</p>
+      <p>Los próximos pasos que me he marcado son orquestar el proceso con Airflow y validar los datos con una herramienta específica como Great Expectations.</p>
+    </div>
+  </details>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Si quieres comentar un proyecto, una oportunidad o simplemente saludar, escríbeme.</p>
+  <div class="links">
+    <a class="btn" data-link="email" href="#">Escribirme un correo</a>
+    <a class="btn alt" data-link="linkedin" href="#" rel="noopener">LinkedIn</a>
+    <a class="btn alt" data-link="github" href="#" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer>Álvaro Vázquez Jiménez · Madrid · Todos los datos mostrados en el proyecto son sintéticos.</footer>
+</main>
+
+<script>
+/* ========= EDITA SOLO ESTE BLOQUE ========= */
+const CONFIG = {
+  email: "avazquezjimenez02@gmail.com",
+  linkedin: "https://www.linkedin.com/in/álvarovázquezjiménez",
+  github: "https://github.com/AlvaroVazquezJimenez",
+  repo: "https://github.com/AlvaroVazquezJimenez/urban-mobility-etl",
+  cv: "CV_Alvaro_Vazquez_Jimenez.pdf",
+  /* Vídeo: pega la URL de inserción de YouTube (https://www.youtube.com/embed/ID_DEL_VIDEO)
+     o el nombre de un archivo .mp4 subido junto a esta página. Déjalo vacío si aún no lo tienes. */
+  video: "videocv.mp4"
+};
+/* ========================================== */
+
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link;
+  a.href = k === "email" ? "mailto:" + CONFIG.email : CONFIG[k];
+});
+
+const box = document.getElementById("videoBox");
+if (CONFIG.video) {
+  box.innerHTML = /\.mp4$/i.test(CONFIG.video)
+    ? '<video controls preload="metadata" src="' + CONFIG.video + '"></video>'
+    : '<iframe src="' + CONFIG.video + '" title="Vídeo CV de Álvaro Vázquez Jiménez" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+}
+
+const clean = document.getElementById("clean"), btn = document.getElementById("cleanBtn");
+btn.addEventListener("click", () => {
+  const on = clean.classList.toggle("ok");
+  btn.setAttribute("aria-pressed", on);
+  btn.textContent = on ? "Ver datos recibidos" : "Limpiar datos";
+  clean.querySelectorAll("td[data-ok]").forEach(td => td.textContent = on ? td.dataset.ok : td.dataset.raw);
+});
+</script>
+</body>
+</html>
